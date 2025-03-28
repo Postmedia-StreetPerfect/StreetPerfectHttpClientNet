@@ -70,8 +70,8 @@ namespace StreetPerfect.Http
 	public class StreetPerfectHttpClientConfig
 	{
 		public string ClientId { get; set; } // deprecated...
-		public string ClientSecret { get; set; }
-		public string ApiKey { get; set; }
+		public string ClientSecret { get; set; } //used for streetperfect.com  access
+		public string ApiKey { get; set; } // used for on-prem access
 		public string BaseAddress { get; set; } // this takes priority
 		public int ApiVersion { get; set; } = 1; // default is 1
 	}
