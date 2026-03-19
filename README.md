@@ -15,11 +15,12 @@ using StreetPerfect.Http;
 Then add the client using the extension method. Simply pass your client ID and secret (API key). Note the ClientId is now optional BUT must not be null or empty. 
 
 ```C#
+using StreetPerfect.Http;
+
 builder.Services.AddStreetPerfectClient(c =>
 {
 	c.ClientId = appSettings.SPRestConfig?.ClientId;
 	c.ClientSecret = appSettings.SPRestConfig?.ClientSecret;
-	c.UseDevEndpoint = true;
 });
 ```
 
@@ -46,11 +47,12 @@ public async Task<IActionResult> Index()
        
 ```
  
-You can also use the HTTP client to connect to your own HTTP enabled StreetPerfect server.
+You can also use the HTTP client to connect to your own on-prem HTTP enabled StreetPerfect server.
 
 ```C#
 builder.Services.AddStreetPerfectClient(c =>
 {
+	c.ApiKey = "88f5c999a7f1464994f3d4e0c2a346b3";
 	c.BaseAddress = "http://localhost:8888"; //note /api/1 will be appeneded
 });
 ```
